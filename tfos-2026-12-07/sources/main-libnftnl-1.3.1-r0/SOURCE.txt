@@ -1,0 +1,1 @@
+aports commit 80fae26950fd406b1645cfa15aa6eba0b850ecef, main/libnftnl, https://gitlab.alpinelinux.org/alpine/aports/-/tree/80fae26950fd406b1645cfa15aa6eba0b850ecef/main/libnftnl

@@ -1,0 +1,1 @@
+aports commit 60a7585bbab2fa0f762504eb617dbca90216e31f, main/alpine-baselayout, https://gitlab.alpinelinux.org/alpine/aports/-/tree/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout

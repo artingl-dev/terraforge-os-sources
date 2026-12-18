@@ -1,0 +1,1 @@
+aports commit e78f5987166c6ffbe23f6472e2e8f040298fe2da, main/ca-certificates, https://gitlab.alpinelinux.org/alpine/aports/-/tree/e78f5987166c6ffbe23f6472e2e8f040298fe2da/main/ca-certificates

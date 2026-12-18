@@ -1,0 +1,1 @@
+aports commit 13685e8f2cf1c103cbba2fb9efcfcf19f4918df0, main/apk-tools, https://gitlab.alpinelinux.org/alpine/aports/-/tree/13685e8f2cf1c103cbba2fb9efcfcf19f4918df0/main/apk-tools

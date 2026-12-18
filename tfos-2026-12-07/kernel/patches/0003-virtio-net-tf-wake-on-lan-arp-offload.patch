@@ -1,0 +1,43 @@
+--- a/drivers/net/virtio_net.c	2026-12-06 16:05:04.393611155 +0500
++++ b/drivers/net/virtio_net.c	2026-12-06 16:05:04.394036684 +0500
+@@ -5,6 +5,7 @@
+  */
+ //#define DEBUG
+ #include <linux/netdevice.h>
++#include <linux/inetdevice.h>
+ #include <linux/etherdevice.h>
+ #include <linux/ethtool.h>
+ #include <linux/module.h>
+@@ -7261,10 +7262,32 @@
+ 	free_netdev(vi->dev);
+ }
+ 
++/*
++ * (TF OS) Before the machine sleeps, its card is told what it needs to keep it reachable: the address it answers ARP for
++ * meanwhile (device config 32, as NICs' ARP offload) and to wake the machine on a frame for its MAC (36: wake-on-LAN).
++ * TerraForge's network card keeps both through its reset; on any other device the area is unused.
++ */
++static void virtnet_tf_wake(struct virtio_device *vdev, struct net_device *dev)
++{
++	struct in_device *idev;
++	struct in_ifaddr *ifa;
++	u32 ip = 0;
++
++	rcu_read_lock();
++	idev = __in_dev_get_rcu(dev);
++	ifa = idev ? rcu_dereference(idev->ifa_list) : NULL;
++	if (ifa)
++		ip = be32_to_cpu(ifa->ifa_local);
++	rcu_read_unlock();
++	virtio_cwrite32(vdev, 32, ip);
++	virtio_cwrite8(vdev, 36, 1);
++}
++
+ static __maybe_unused int virtnet_freeze(struct virtio_device *vdev)
+ {
+ 	struct virtnet_info *vi = vdev->priv;
+ 
++	virtnet_tf_wake(vdev, vi->dev);
+ 	virtnet_cpu_notif_remove(vi);
+ 	virtnet_freeze_down(vdev);
+ 	remove_vq_common(vi);

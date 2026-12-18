@@ -1,0 +1,1 @@
+aports commit ce12a63752897b0ee401ba8c939f75de62c427e4, community/bird, https://gitlab.alpinelinux.org/alpine/aports/-/tree/ce12a63752897b0ee401ba8c939f75de62c427e4/community/bird

@@ -1,0 +1,1 @@
+aports commit 16037a8794a4aab8a46dbf64ef11a9c5f6ce4d4a, community/libssh, https://gitlab.alpinelinux.org/alpine/aports/-/tree/16037a8794a4aab8a46dbf64ef11a9c5f6ce4d4a/community/libssh

@@ -1,0 +1,1 @@
+aports commit ba3f36e0cd1fdcbb930779cacbf1c724478aa98f, community/tcc, https://gitlab.alpinelinux.org/alpine/aports/-/tree/ba3f36e0cd1fdcbb930779cacbf1c724478aa98f/community/tcc

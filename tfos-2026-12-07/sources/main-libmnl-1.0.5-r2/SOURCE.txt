@@ -1,0 +1,1 @@
+aports commit fc95c59998285564fbcb0bfb2443898c62e10171, main/libmnl, https://gitlab.alpinelinux.org/alpine/aports/-/tree/fc95c59998285564fbcb0bfb2443898c62e10171/main/libmnl

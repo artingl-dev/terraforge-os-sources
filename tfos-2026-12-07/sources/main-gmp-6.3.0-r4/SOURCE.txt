@@ -1,0 +1,1 @@
+aports commit 206e7b39f7884d62a174aba4d33a42454518c1c2, main/gmp, https://gitlab.alpinelinux.org/alpine/aports/-/tree/206e7b39f7884d62a174aba4d33a42454518c1c2/main/gmp

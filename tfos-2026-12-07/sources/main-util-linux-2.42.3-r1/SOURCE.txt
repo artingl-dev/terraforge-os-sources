@@ -1,0 +1,1 @@
+aports commit d98c55af59055e6ca60fbe36e171546918709965, main/util-linux, https://gitlab.alpinelinux.org/alpine/aports/-/tree/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux

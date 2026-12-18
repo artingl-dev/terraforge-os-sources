@@ -1,0 +1,31 @@
+--- a/kernel/sched/deadline.c	2026-12-06 14:55:46.460155929 +0500
++++ b/kernel/sched/deadline.c	2026-12-06 14:55:46.460734319 +0500
+@@ -1815,12 +1815,28 @@
+ 	dl_se->server_pick_task = pick_task;
+ }
+ 
++/*
++ * (TF OS) The fair server - a deadline reservation that keeps normal tasks running beside real-time ones - left off
++ * unless the kernel's command line asks for it (tf_fair_server): a TF OS computer runs no real-time work it would have
++ * to guard against, and the server's replenishment timer woke an idle machine about once a second.
++ */
++static bool tf_fair_server;
++static int __init tf_fair_server_setup(char *s)
++{
++	tf_fair_server = true;
++	return 1;
++}
++__setup("tf_fair_server", tf_fair_server_setup);
++
+ void sched_init_dl_servers(void)
+ {
+ 	int cpu;
+ 	struct rq *rq;
+ 	struct sched_dl_entity *dl_se;
+ 
++	if (!tf_fair_server)
++		return;
++
+ 	for_each_online_cpu(cpu) {
+ 		u64 runtime =  50 * NSEC_PER_MSEC;
+ 		u64 period = 1000 * NSEC_PER_MSEC;

@@ -1,0 +1,1 @@
+aports commit a854c03acdac188901fb012f7acbee70a36e8041, main/readline, https://gitlab.alpinelinux.org/alpine/aports/-/tree/a854c03acdac188901fb012f7acbee70a36e8041/main/readline

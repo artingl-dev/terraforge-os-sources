@@ -1,0 +1,1 @@
+aports commit e0326a8ae770e02742daadffe8a8e64d8290ce06, main/nftables, https://gitlab.alpinelinux.org/alpine/aports/-/tree/e0326a8ae770e02742daadffe8a8e64d8290ce06/main/nftables

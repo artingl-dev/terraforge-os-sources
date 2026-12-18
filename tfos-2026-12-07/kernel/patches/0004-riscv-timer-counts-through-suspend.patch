@@ -1,0 +1,13 @@
+--- a/drivers/clocksource/timer-riscv.c	2026-12-06 16:06:52.714716174 +0500
++++ b/drivers/clocksource/timer-riscv.c	2026-12-06 16:06:52.714753445 +0500
+@@ -96,7 +96,9 @@
+ 	.name		= "riscv_clocksource",
+ 	.rating		= 400,
+ 	.mask		= CLOCKSOURCE_MASK(64),
+-	.flags		= CLOCK_SOURCE_IS_CONTINUOUS,
++	/* (TF OS) the machine's timer goes on counting while it is suspended to RAM: the time it slept read from it as it
++	 * resumes (there is no RTC to ask) - its clocks right after every sleep */
++	.flags		= CLOCK_SOURCE_IS_CONTINUOUS | CLOCK_SOURCE_SUSPEND_NONSTOP,
+ 	.read		= riscv_clocksource_rdtime,
+ #if IS_ENABLED(CONFIG_GENERIC_GETTIMEOFDAY)
+ 	.vdso_clock_mode = VDSO_CLOCKMODE_ARCHTIMER,

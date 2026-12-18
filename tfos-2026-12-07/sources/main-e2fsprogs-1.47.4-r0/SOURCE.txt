@@ -1,0 +1,1 @@
+aports commit 8683a6972cb245fbbdb535dad6435a9930bb9374, main/e2fsprogs, https://gitlab.alpinelinux.org/alpine/aports/-/tree/8683a6972cb245fbbdb535dad6435a9930bb9374/main/e2fsprogs
